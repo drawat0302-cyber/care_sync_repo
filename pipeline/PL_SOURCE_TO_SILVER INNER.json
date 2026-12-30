@@ -224,7 +224,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "UPDATE CTRL.audit_log \nSET \n    status = 'SUCCESS',\n    end_time = '@{variables('start time')}',\n    records_written = @{activity('bronze_to_silver').output.runOutput}\nWHERE \n    adf_run_id = '@{pipeline().parameters.adf_run_id}' \n    AND table_id = @{activity('Read table details').output.firstRow.table_id}",
+								"value": "UPDATE CTRL.audit_log \nSET \n    status = 'SUCCESS',\n    end_time = '@{variables('start time')}',\n    records_written = @{activity('bronze_to_silver').output.runOutput}\nWHERE \n    adf_run_id = '@{pipeline().parameters.adf_run_id}' \n    AND table_id = @{pipeline().parameters.table_id}",
 								"type": "Expression"
 							}
 						}
